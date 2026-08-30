@@ -1,0 +1,27 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Item {
+  id           Int         @id @default(autoincrement())
+  name         String
+  category     String
+  totalQty     Int
+  availableQty Int
+  borrowLogs   BorrowLog[]
+}
+
+model BorrowLog {
+  id           Int       @id @default(autoincrement())
+  itemId       Int
+  item         Item      @relation(fields: [itemId], references: [id])
+  borrowerName String
+  borrowDate   DateTime  @default(now())
+  returnDate   DateTime?
+  status       String    @default("BORROWED")
+}
